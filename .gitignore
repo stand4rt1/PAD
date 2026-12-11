@@ -1,0 +1,6 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+lab1/data/raw/
+lab1/data/indexes/

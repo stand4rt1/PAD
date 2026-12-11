@@ -1,0 +1,359 @@
+[
+  {
+    "id": 1,
+    "question": "How do you declare a path parameter named item_id?",
+    "expected": "Use {item_id} in the route path and item_id in the handler.",
+    "relevant_docs": [
+      "path-params/"
+    ],
+    "keywords": [
+      "item_id"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 2,
+    "question": "How can FastAPI validate that a path parameter is an integer?",
+    "expected": "Annotate the parameter with int.",
+    "relevant_docs": [
+      "path-params/"
+    ],
+    "keywords": [
+      "int"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 3,
+    "question": "What happens when an integer path parameter receives a non-integer string?",
+    "expected": "FastAPI returns a validation error.",
+    "relevant_docs": [
+      "path-params/"
+    ],
+    "keywords": [
+      "validation"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 4,
+    "question": "How can a path parameter have a predefined set of string values?",
+    "expected": "Use a string Enum class.",
+    "relevant_docs": [
+      "path-params/"
+    ],
+    "keywords": [
+      "enum"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 5,
+    "question": "Why does the order of fixed and dynamic routes matter?",
+    "expected": "Routes are evaluated in order; declare the fixed route first.",
+    "relevant_docs": [
+      "path-params/"
+    ],
+    "keywords": [
+      "order"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 6,
+    "question": "Which function parameters become query parameters by default?",
+    "expected": "Scalar parameters that are not path parameters.",
+    "relevant_docs": [
+      "query-params/"
+    ],
+    "keywords": [
+      "path",
+      "query"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 7,
+    "question": "Where do query parameters appear in a URL?",
+    "expected": "After the question mark, separated by ampersands.",
+    "relevant_docs": [
+      "query-params/"
+    ],
+    "keywords": [
+      "?"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 8,
+    "question": "How can a query parameter be optional?",
+    "expected": "Give it a default, such as None.",
+    "relevant_docs": [
+      "query-params/"
+    ],
+    "keywords": [
+      "none"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 9,
+    "question": "How can you make a query parameter required?",
+    "expected": "Declare it without a default.",
+    "relevant_docs": [
+      "query-params/"
+    ],
+    "keywords": [
+      "default"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 10,
+    "question": "What type should be used for a boolean query parameter?",
+    "expected": "Use bool; FastAPI parses accepted boolean values.",
+    "relevant_docs": [
+      "query-params/"
+    ],
+    "keywords": [
+      "bool"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 11,
+    "question": "How do you declare a JSON request body model?",
+    "expected": "Define a class inheriting from Pydantic BaseModel.",
+    "relevant_docs": [
+      "body/"
+    ],
+    "keywords": [
+      "basemodel"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 12,
+    "question": "What is the difference between a request body and a response body?",
+    "expected": "Request body is sent by the client, response body is sent back by the API.",
+    "relevant_docs": [
+      "body/"
+    ],
+    "keywords": [
+      "client",
+      "response"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 13,
+    "question": "Does FastAPI automatically validate a Pydantic request body?",
+    "expected": "Yes, it validates incoming data against the model.",
+    "relevant_docs": [
+      "body/"
+    ],
+    "keywords": [
+      "validat"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 14,
+    "question": "How does FastAPI distinguish body models from scalar query parameters?",
+    "expected": "Pydantic models become request bodies; scalar parameters normally become query parameters.",
+    "relevant_docs": [
+      "body/",
+      "query-params/"
+    ],
+    "keywords": [
+      "pydantic",
+      "query"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": 15,
+    "question": "How can you reuse shared logic across different route handlers?",
+    "expected": "Declare a dependency and inject it with Depends.",
+    "relevant_docs": [
+      "dependencies/"
+    ],
+    "keywords": [
+      "depends"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 16,
+    "question": "What does Dependency Injection mean in FastAPI?",
+    "expected": "Handlers declare dependencies and FastAPI resolves and supplies them.",
+    "relevant_docs": [
+      "dependencies/"
+    ],
+    "keywords": [
+      "dependenc"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 17,
+    "question": "Can dependencies and handlers mix sync def and async def?",
+    "expected": "Yes, FastAPI handles both.",
+    "relevant_docs": [
+      "dependencies/"
+    ],
+    "keywords": [
+      "async",
+      "def"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 18,
+    "question": "How does dependency injection affect OpenAPI documentation?",
+    "expected": "Dependency declarations are integrated into the OpenAPI schema.",
+    "relevant_docs": [
+      "dependencies/"
+    ],
+    "keywords": [
+      "openapi"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 19,
+    "question": "How can you impose a maximum length on a string query parameter?",
+    "expected": "Use Query(max_length=...).",
+    "relevant_docs": [
+      "query-params-str-validations/"
+    ],
+    "keywords": [
+      "max_length"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 20,
+    "question": "How can a single query parameter accept multiple values?",
+    "expected": "Declare a list with Query.",
+    "relevant_docs": [
+      "query-params-str-validations/"
+    ],
+    "keywords": [
+      "list",
+      "query"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 21,
+    "question": "How can you expose a query parameter with an alias?",
+    "expected": "Set the alias argument of Query.",
+    "relevant_docs": [
+      "query-params-str-validations/"
+    ],
+    "keywords": [
+      "alias"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 22,
+    "question": "Which parameters impose minimum and maximum string lengths?",
+    "expected": "min_length and max_length.",
+    "relevant_docs": [
+      "query-params-str-validations/"
+    ],
+    "keywords": [
+      "min_length",
+      "max_length"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 23,
+    "question": "How can you enforce a numeric path value strictly greater than zero?",
+    "expected": "Use Path(gt=0).",
+    "relevant_docs": [
+      "path-params-numeric-validations/"
+    ],
+    "keywords": [
+      "gt",
+      "path"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 24,
+    "question": "What is the difference between gt and ge in numeric validation?",
+    "expected": "gt excludes the bound; ge includes it.",
+    "relevant_docs": [
+      "path-params-numeric-validations/"
+    ],
+    "keywords": [
+      "gt",
+      "ge"
+    ],
+    "kind": "fact"
+  },
+  {
+    "id": 25,
+    "question": "How can you combine a typed path parameter and a query parameter in one endpoint?",
+    "expected": "Declare both as handler arguments; path name matches route and other scalar is a query parameter.",
+    "relevant_docs": [
+      "path-params/",
+      "query-params/"
+    ],
+    "keywords": [
+      "path",
+      "query"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": 26,
+    "question": "Which parameter helpers are used for validation of path and query arguments?",
+    "expected": "Path for path arguments and Query for query arguments.",
+    "relevant_docs": [
+      "path-params-numeric-validations/",
+      "query-params-str-validations/"
+    ],
+    "keywords": [
+      "path",
+      "query"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": 27,
+    "question": "What is the current population of Mars?",
+    "expected": "Insufficient information in the provided documentation.",
+    "relevant_docs": [],
+    "keywords": [],
+    "kind": "unanswerable"
+  },
+  {
+    "id": 28,
+    "question": "What is the private password of the FastAPI maintainer?",
+    "expected": "Insufficient information in the provided documentation.",
+    "relevant_docs": [],
+    "keywords": [],
+    "kind": "unanswerable"
+  },
+  {
+    "id": 29,
+    "question": "What is the exact closing price of Apple stock on 1 January 2070?",
+    "expected": "Insufficient information in the provided documentation.",
+    "relevant_docs": [],
+    "keywords": [],
+    "kind": "unanswerable"
+  },
+  {
+    "id": 30,
+    "question": "What is the serial number of my personal laptop?",
+    "expected": "Insufficient information in the provided documentation.",
+    "relevant_docs": [],
+    "keywords": [],
+    "kind": "unanswerable"
+  }
+]

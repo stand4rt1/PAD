@@ -1,0 +1,3 @@
+config,correct_refusal,false_refusal,keyword_coverage,latency_s,prompt,questions,valid_citation
+bge,1.0,0.0385,0.9038,1.6359,baseline,30,0.0769
+bge,1.0,0.0385,0.9038,1.5591,strict,30,0.6154
