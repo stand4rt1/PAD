@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- namespace.yaml
+- configmap.yaml
+- pvc/auth.yaml
+- deployments/auth.yaml
+- services/auth.yaml
+- pvc/user.yaml
+- deployments/user.yaml
+- services/user.yaml
+- pvc/rag.yaml
+- deployments/rag.yaml
+- services/rag.yaml
+- pvc/documents.yaml
+- deployments/documents.yaml
+- services/documents.yaml
+- pvc/history.yaml
+- deployments/history.yaml
+- services/history.yaml
+- pvc/feedback.yaml
+- deployments/feedback.yaml
+- services/feedback.yaml
+- deployments/gateway.yaml
+- services/gateway.yaml

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pad-config
+  namespace: pad
+data:
+  PAD_AUTH_URL: http://auth:8001
+  PAD_USER_URL: http://user:8002
+  PAD_RAG_URL: http://rag:8003
+  PAD_DOCUMENTS_URL: http://documents:8004
+  PAD_HISTORY_URL: http://history:8005
+  PAD_FEEDBACK_URL: http://feedback:8006
+  PAD_RUNTIME: /runtime
+  OLLAMA_URL: http://host.docker.internal:11434
+  OLLAMA_MODEL: qwen2.5:3b

@@ -1,0 +1,5 @@
+.env
+.secrets.env
+.langfuse.env
+__pycache__/
+*.pyc

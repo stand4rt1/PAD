@@ -1,0 +1,262 @@
+name: pad-lab3
+services:
+  auth:
+    image: pad-auth:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/auth.Dockerfile
+    env_file:
+    - .secrets.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 40s
+    volumes:
+    - auth-data:/runtime
+  user:
+    image: pad-user:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/user.Dockerfile
+    env_file:
+    - .secrets.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 40s
+    volumes:
+    - user-data:/runtime
+  rag:
+    image: pad-rag:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/rag.Dockerfile
+    env_file:
+    - .secrets.env
+    - .langfuse.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 3g
+    cpus: 2.5
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 40s
+    volumes:
+    - rag-data:/runtime
+    depends_on:
+      documents:
+        condition: service_healthy
+      history:
+        condition: service_healthy
+  documents:
+    image: pad-documents:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/documents.Dockerfile
+    env_file:
+    - .secrets.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 10m
+    volumes:
+    - documents-data:/runtime
+  history:
+    image: pad-history:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/history.Dockerfile
+    env_file:
+    - .secrets.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8005/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 40s
+    volumes:
+    - history-data:/runtime
+  feedback:
+    image: pad-feedback:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/feedback.Dockerfile
+    env_file:
+    - .secrets.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8006/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 40s
+    volumes:
+    - feedback-data:/runtime
+    depends_on:
+      history:
+        condition: service_healthy
+  gateway:
+    image: pad-gateway:lab3
+    build:
+      context: ..
+      dockerfile: lab3/docker/gateway.Dockerfile
+    env_file:
+    - .secrets.env
+    environment:
+      PAD_AUTH_URL: http://auth:8001
+      PAD_USER_URL: http://user:8002
+      PAD_RAG_URL: http://rag:8003
+      PAD_DOCUMENTS_URL: http://documents:8004
+      PAD_HISTORY_URL: http://history:8005
+      PAD_FEEDBACK_URL: http://feedback:8006
+      PAD_RUNTIME: /runtime
+      OLLAMA_URL: ${PAD_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: qwen2.5:3b
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4).close()
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 40s
+    ports:
+    - 127.0.0.1:8000:8000
+    depends_on:
+      auth:
+        condition: service_healthy
+      user:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+      documents:
+        condition: service_healthy
+      history:
+        condition: service_healthy
+      feedback:
+        condition: service_healthy
+volumes:
+  auth-data: {}
+  user-data: {}
+  rag-data: {}
+  documents-data: {}
+  history-data: {}
+  feedback-data: {}
